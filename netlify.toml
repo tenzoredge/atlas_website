@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "out"
 
+[build.environment]
+  # Next.js 16 needs Node 20.9 or later; match the CI workflow.
+  NODE_VERSION = "22"
+
 [functions]
   directory = "netlify/functions"
 
@@ -9,3 +13,19 @@
   from = "/api/lead"
   to = "/.netlify/functions/lead"
   status = 200
+
+# Security headers for every page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# Build files have a content hash in their name, so they never change.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

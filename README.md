@@ -136,3 +136,9 @@ During local static preview (`localhost` / `127.0.0.1`), `submitLead()` logs sub
 
 1. Add `RESEND_API_KEY` (and verified `LEAD_FROM_EMAIL`) in Vercel or Netlify.
 2. Add `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID`, `NEXT_PUBLIC_GSC_VERIFICATION`, and `NEXT_PUBLIC_BING_VERIFICATION` as you activate each tool.
+
+---
+
+## Licence and contributing
+
+The code is public to read but **not open source**: see [LICENSE](./LICENSE). Bug reports and small fixes are welcome; see [CONTRIBUTING.md](./CONTRIBUTING.md). Report security problems privately as described in [SECURITY.md](./SECURITY.md).
