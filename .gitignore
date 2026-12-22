@@ -134,3 +134,11 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Hosting CLIs and local tool settings
+.vercel
+.netlify
+.claude/settings.local.json
+
+# Internal notes about the Atlas-V app; not for the public repo
+docs/project-context.md

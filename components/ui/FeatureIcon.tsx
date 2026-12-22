@@ -1,6 +1,10 @@
 import React from "react";
 import {
+  Archive,
   BarChart3,
+  PackageCheck,
+  RefreshCw,
+  UserCheck,
   Boxes,
   Building2,
   Clock,
@@ -36,6 +40,10 @@ const ICON_MAP: Record<string, LucideIcon> = {
   users: Users,
   mail: Mail,
   "key-round": KeyRound,
+  archive: Archive,
+  "package-check": PackageCheck,
+  refresh: RefreshCw,
+  "user-check": UserCheck,
 };
 
 interface FeatureIconProps {

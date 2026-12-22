@@ -9,6 +9,7 @@ import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { FinalCta } from "@/components/ui/FinalCta";
 import { ScreenGallery } from "@/components/ui/ScreenGallery";
 import { Scene, SceneHeading } from "@/components/story/Scene";
+import { AudienceFaq, RoleGains, ValueLeaks, WorkFlow } from "./AudienceSections";
 
 interface AudiencePageViewProps {
   profile: AudienceProfile;
@@ -49,6 +50,9 @@ export function AudiencePageView({ profile, otherProfile }: AudiencePageViewProp
         </figure>
       </Scene>
 
+      <ValueLeaks value={page.value} />
+      <WorkFlow flow={page.flow} />
+
       <Scene tone="white">
         <div className="rise grid gap-3 lg:grid-cols-2 lg:items-end lg:gap-14">
           <h2 className="text-balance font-heading text-h1 font-bold tracking-[-0.03em] text-foreground">
@@ -84,12 +88,16 @@ export function AudiencePageView({ profile, otherProfile }: AudiencePageViewProp
         </ul>
       </Scene>
 
-      <Scene tone="canvas">
+      <RoleGains roles={page.roles} />
+
+      <Scene tone="white">
         <ScreenGallery
           heading={<SceneHeading title="Have a look around" lead={page.demoRoleHint} />}
           shots={page.screenshots}
         />
       </Scene>
+
+      <AudienceFaq title={page.faqTitle} items={page.faqs} />
 
       <section className="border-t border-border bg-white">
         <div className="mx-auto flex max-w-site flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
