@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "../docs/design-system/tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  /* Desktop: the rem follows window height a little, so every scene fits a short
+     laptop screen and still fills a tall one. Percentages respect the reader's font size. */
+  @media (min-width: 1024px) {
+    html {
+      font-size: clamp(87.5%, min(2vh, 1.3vw), 125%);
+    }
+  }
+
+  body {
+    font-family: var(--font-sans, Inter), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  select.atlas-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+  }
+
+  select.atlas-select::-ms-expand {
+    display: none;
+  }
+
+  select.atlas-select::picker-icon {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring) / 0.4);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Elevation helpers ── */
+.shadow-btn-primary {
+  box-shadow: 0 4px 12px rgba(11, 13, 18, 0.35);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-materio);
+}
+
+.shadow-frame {
+  box-shadow: 0 24px 48px -16px rgba(11, 13, 18, 0.18);
+}
+
+.shadow-stage {
+  box-shadow:
+    0 32px 64px -20px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: top 150ms ease-out;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ── Kinetic keyframes ── */
+@keyframes stepFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-panel-in {
+  animation: stepFade 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Scenes: each section is one screen ── */
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - 4rem - 1px);
+  padding-block: clamp(1.25rem, 3.5svh, 3rem);
+  overflow: clip;
+}
+
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  html:has(.story) {
+    scroll-snap-type: y proximity;
+  }
+  .story > .scene {
+    scroll-snap-align: start;
+  }
+}
+
+/* Drawings and text wait only once Scene has marked the section as "waiting".
+   --d delay, --t duration, --e easing. */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+svg .pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-scene="waiting"] :is(.rise, .pop) {
+  opacity: 0;
+}
+
+[data-scene="waiting"] .draw {
+  stroke-dashoffset: 1;
+}
+
+[data-scene="in"] .rise {
+  animation: sceneRise 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards;
+}
+
+[data-scene="in"] .pop {
+  animation: scenePop 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards;
+}
+
+[data-scene="in"] .draw {
+  animation: sceneDraw var(--t, 900ms) var(--e, cubic-bezier(0.65, 0, 0.35, 1)) var(--d, 0ms)
+    backwards;
+}
+
+.travel {
+  stroke-dasharray: 0.01 200;
+  opacity: 0;
+}
+
+[data-scene="in"] .travel {
+  animation: sceneTravel 2600ms ease-in-out var(--d, 0ms) infinite;
+}
+
+[data-scene="in"] .globe-lift {
+  animation: globeLift 1100ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.stamp-in {
+  animation: scenePop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hatch {
+  background: repeating-linear-gradient(-45deg, #f2f3f5 0 6px, #e4e6eb 6px 12px);
+}
+
+@keyframes sceneRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes scenePop {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+@keyframes sceneDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes sceneTravel {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes globeLift {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* ── Subtle perspective lift on screenshot frames ── */
+.stage-tilt {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .stage-tilt:hover {
+    transform: translateY(-4px) scale(1.008);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Respect reduced motion everywhere ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-panel-in {
+    animation: none !important;
+  }
+  .rise,
+  .pop,
+  .draw,
+  .travel,
+  .globe-lift,
+  .stamp-in {
+    animation: none !important;
+  }
+  [data-scene] :is(.rise, .pop) {
+    opacity: 1 !important;
+  }
+  [data-scene] .draw {
+    stroke-dashoffset: 0 !important;
+  }
+  .stage-tilt:hover {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
